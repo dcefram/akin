@@ -13,7 +13,7 @@
       {{ if $tags }}
       {{ partial "tags" $tags }}
       {{ end }}
-      {{ partial "reading-time" .ReadingTime }}
+      {{ if .Params.link }} | <em>Just a link</em>{{ else }}{{ partial "reading-time" .ReadingTime }}{{ end }}
     </div>
     {{ if ne $lastmod $date }}
       <h2 class="subtitle is-6" title="Originally published at {{ .Date.Format "January 2, 2006" }}">Updated at {{ .Lastmod.Format "January 2, 2006" }}</h2>
@@ -27,6 +27,9 @@
           {{ .Params.description }}
         </p>
       {{ end }}
+      {{ with .Params.link }}
+        <p><a href="{{ . }}" rel="noopener noreferrer">Continue to {{ (urls.Parse .).Host }}</a></p>
+      {{ end }}
       {{ partial "toc" . }}
       {{ .Content }}
 
@@ -37,7 +40,7 @@
           <ul>
             {{ range $i, $p := . }}
               <li>
-                <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+                <a href="{{ partial "post-url" . }}">{{ .Title }}</a>
                 {{ with .HeadingsFiltered }}
                   <ul>
                     {{ range . }}
