@@ -24,6 +24,9 @@
     <title>{{ .Site.Params.Info.homeTitle }}</title>
     {{ end }} {{ if .Site.Params.Info.enableSocial }} {{- partial
     "social/opengraph" . -}} {{ end }}
+    <link rel="preload" href="/fonts/Raleway-Regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Raleway-Italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/Raleway-Bold.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/css/style.css" />
     <link rel="shortcut icon" href="/images/favicon.ico" type="image/x-icon" />
     {{- range .Site.Params.Assets.customCSS -}}
