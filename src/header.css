@@ -64,3 +64,23 @@
   align-self: center;
   margin-bottom: .8rem;
 }
+
+/* Tighten the gap between the header nav and the content below it. */
+.site-nav {
+  padding-bottom: 16px;
+}
+
+/* SE-sized phones (375px wide; iPhone 16 is 393px): tighten the gap even more. */
+@media (max-width: 380px) {
+  .site-nav {
+    padding-bottom: 0;
+  }
+
+  .nav .nav-right {
+    margin-bottom: 0;
+  }
+
+  .site-nav + section {
+    padding-top: 28px;
+  }
+}
